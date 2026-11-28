@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Default preset for use with Les Jours repos",
+  "description": "Default preset for use with e-adrien repos",
   "extends": ["config:best-practices", ":semanticCommits"],
   "timezone": "Europe/Paris",
   "schedule": ["before 4:00 am on the first day of the month"],
@@ -16,7 +16,9 @@
   "automergeType": "branch",
   "commitBodyTable": true,
   "configMigration": true,
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "prCreation": "not-pending",
   "rebaseWhen": "behind-base-branch",
   "platformAutomerge": true,
@@ -90,6 +92,25 @@
       "groupName": "all non-major pod dependencies",
       "groupSlug": "pod-all-minor-patch",
       "automerge": false
+    },
+    {
+      "matchDatasources": ["github-tags", "github-releases"],
+      "matchPackageNames": [
+        "actions/checkout",
+        "actions/setup-node",
+        "shivammathur/setup-php",
+        "actions/node-versions"
+      ],
+      "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest"],
+      "groupName": "all GitHub actions dependencies",
+      "groupSlug": "github-actions-all-minor-patch"
+    },
+    {
+      "matchDatasources": ["npm"],
+      "matchPackageNames": ["stylelint", "stylelint-config-standard-scss"],
+      "groupName": "all major stylelint dependencies",
+      "groupSlug": "stylelint-all-major",
+      "matchUpdateTypes": ["major"]
     }
   ]
 }
